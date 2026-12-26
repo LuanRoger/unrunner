@@ -184,10 +184,20 @@ settings:
 importers:
 
   .:
+    dependencies:
+      unkernel:
+        specifier: 0.3.0-261211-8c60aa6
+        version: 0.3.0-261211-8c60aa6
     devDependencies:
       '@biomejs/biome':
         specifier: 2.6.12
         version: 2.6.12
+      '@oxc-node/cli':
+        specifier: ^1.2.1
+        version: 1.2.1
+      '@types/node':
+        specifier: ^26.6.12
+        version: 26.6.12
       git-cliff:
         specifier: ^2.14.2
         version: 2.14.2
@@ -196,7 +206,7 @@ importers:
         version: 2.3.3
       np:
         specifier: ^12.1.1
-        version: 12.1.1(typescript@7.1.2)
+        version: 12.1.1(@types/node@26.6.12)(typescript@7.1.2)
       tsdown:
         specifier: ^0.23.12
         version: 0.23.12(tsrs@7.1.0)(typescript@7.1.2)
@@ -211,7 +221,7 @@ importers:
         version: 8.4.2(@biomejs/biome@2.6.12)
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(vite@8.1.4(yaml@2.9.1))
+        version: 5.1.2(@types/node@26.6.12)(vite@8.1.4(@types/node@26.6.12)(yaml@2.9.1))
 
 packages:
 
@@ -320,11 +330,20 @@ packages:
   '@emnapi/core@1.11.1':
     resolution: {integrity: sha512-RSvbQmHzdKzNsLYa/wHrbc3KN4sYLKAdPZxqiM2HATqv/SBk2/ENSHpvXGaLOMcsAyz0poEGqkmmKYG3OWiJEQ==}
 
+  '@emnapi/core@2.0.0-rc.1':
+    resolution: {integrity: sha512-FM3prKhH0ouRLDoebSqZ4elRVdy7X8GTuvPd1wC40i2pgrybaFnyFRPhIOW4sT1t5cRTEQU3p/Gn/Hw3ojyIyQ==}
+
   '@emnapi/runtime@1.11.1':
     resolution: {integrity: sha512-vgj7R3y3Wgx24IQaGPA/R6YFXLHVMOZ0uVEyIQPaWs+rd1AzfEMXlAC22FYwO1XkKR6NPsq7mUandH8oIRdZFw==}
 
+  '@emnapi/runtime@2.0.0-rc.1':
+    resolution: {integrity: sha512-DbKpj29E0YqI5pqqMqMLoV2T3e0Y+i8aODGfIQe2YikQ0a+GZmPWSZqCVVPhHfV/fyQ5M4Vtz/np2MD/eZd24A==}
+
   '@emnapi/wasi-threads@1.2.2':
     resolution: {integrity: sha512-c95qOXkHdydNKhscBTebqEC1CVAZpyqOfVfBzQ1qgzyl3gfeldUjIggDbIZgDKsHLgnsM+igH7TJ/eAasaVuMA==}
+
+  '@emnapi/wasi-threads@2.3.0':
+    resolution: {integrity: sha512-fROxOJj+d7zgWn3oX53EV7ivZoHXQh6JxmtKKp5WmbiymusFC9aZSEujS1LjHHgxxCwxLhGn2Mtb+KknBq1ICw==}
 
   '@inquirer/ansi@2.0.7':
     resolution: {integrity: sha512-3eTuUO1vH2cZm2ZKHeQxnOqlTi9EfZDGgIe3BL3I4u+rJHocr9Fz86M4fjYABPvFnQG/gGK551HqDiIcETwU6Q==}
@@ -480,6 +499,13 @@ packages:
       '@emnapi/core': ^1.7.1 || ^2.0.0-alpha.4
       '@emnapi/runtime': ^1.7.1 || ^2.0.0-alpha.4
 
+  '@napi-rs/wasm-runtime@1.3.1':
+    resolution: {integrity: sha512-HwDMQm8QfcE7bkg1ufyYB6N+cQ6weleHcU7WDwqviUmO5NLdxQCVd+TSXuLuor5moiGiH74mYsJUNhyI21wjzQ==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
+    peerDependencies:
+      '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6 || 2.0.0-rc.1
+      '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6 || 2.0.0-rc.1
+
   '@nodelib/fs.scandir@2.1.5':
     resolution: {integrity: sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==}
     engines: {node: '>= 8'}
@@ -491,6 +517,104 @@ packages:
   '@nodelib/fs.walk@1.2.8':
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
+
+  '@oxc-node/cli@1.2.1':
+    resolution: {integrity: sha512-nin6taW1Mx+wN2GzCk8wjBzqjiRWxCv2UgDnSDEvXSnxgNAA0kZPY2EoFWLcKS7TtzGyewLeZTOPAAr9fwdFnw==}
+    hasBin: true
+
+  '@oxc-node/core-android-arm-eabi@1.2.1':
+    resolution: {integrity: sha512-2XfO4yx+4rUOAJEudMHGMNazK+XQTK9cFhTdyFDwbgeELe/mlm1ZxvnVn+oxz73JPe1UogF0wrxsiPDUUPvQHA==}
+    cpu: [arm]
+    os: [android]
+
+  '@oxc-node/core-android-arm64@1.2.1':
+    resolution: {integrity: sha512-MomHJjjLtfzyWjVAnEi2WPo/nsT4ElpYkHVetasy9XUnQNM4fTk36fdosXT5HvBi55F70UFLktAK4698MliciQ==}
+    cpu: [arm64]
+    os: [android]
+
+  '@oxc-node/core-darwin-arm64@1.2.1':
+    resolution: {integrity: sha512-UhuJeUOmrqunglAovVc1z5k9ExCpALUS0BY37aAjYiYKOQzljObd7WFMM/BQl7yxnnW8MSFgGJ2t5ltTbg1LsA==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@oxc-node/core-darwin-x64@1.2.1':
+    resolution: {integrity: sha512-9JJ+++Ptio7XBSez6W8H9pNR36N1PxvRLLNUsVKleGt/4CFiFh7fCuDr/Yf0JBw1UVIheRmhTNNG3NlYK1PeEw==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@oxc-node/core-freebsd-x64@1.2.1':
+    resolution: {integrity: sha512-nSTiawsKtiUhKWRtSzjQrvW2hgWVSOqBBU9GVlv67Rz/8yxOV3N3et0Jz5nKQugMBU9/CSRasxRqe522dtNkPg==}
+    cpu: [x64]
+    os: [freebsd]
+
+  '@oxc-node/core-linux-arm-gnueabihf@1.2.1':
+    resolution: {integrity: sha512-rzp+ngcqk1aNGhCA/kNVkW5VHNtTghwj2QJMImg57CO1lNg/stEPNU9T8cGC1jMgVZNb0b0hc94kBandI/7oKg==}
+    cpu: [arm]
+    os: [linux]
+
+  '@oxc-node/core-linux-arm64-gnu@1.2.1':
+    resolution: {integrity: sha512-Wtn0ZDdTJ9VBK2gJZtcgq4OLKkKaloidTkv0M5YQsWxdjjQhrnzthbb1Bb6ZS/tO5l5ZARdg1APHFDVDyaXhgw==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@oxc-node/core-linux-arm64-musl@1.2.1':
+    resolution: {integrity: sha512-39GUwqvsucmSmRHmfWmBJ6p3BUp/pY6sidTzps4Ir1cY+ZWrSAWajXj6q7O3NoAUK7CbhLFOJhZzWm4FApVDuw==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@oxc-node/core-linux-ppc64-gnu@1.2.1':
+    resolution: {integrity: sha512-Tg3t+Y6+B1vDweLrZ+pX+I47Mo+nIng9I5eZ/jmN0qtkgRFeZtFPMryKD6OBEM5D2GIY2SkGYHm6NKBjSKTyLQ==}
+    cpu: [ppc64]
+    os: [linux]
+    libc: [glibc]
+
+  '@oxc-node/core-linux-s390x-gnu@1.2.1':
+    resolution: {integrity: sha512-5Got9vOkRBS3tUS7devh8RhQ7UsTfGdWRlGbnmUN+7ZSy8ix9j937kHja5gqR4s1ZcTaLar55luK1wZtWF4k3g==}
+    cpu: [s390x]
+    os: [linux]
+    libc: [glibc]
+
+  '@oxc-node/core-linux-x64-gnu@1.2.1':
+    resolution: {integrity: sha512-iVsMyu9nP8kVMai7a5wsBIkHimkOeiasddslYgjl0lrhZuabhFC47V7k5zO4oFqGIWYFKqiqSv+uwfaO6taBAA==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@oxc-node/core-linux-x64-musl@1.2.1':
+    resolution: {integrity: sha512-E3JvIE8cMqBG7W7IHXSxDiQYRGjDW+yzX98RbqsEYSfDxJJrzQddoBrDgSTQWR/4qabDE1bkDFdVho7/nyJ5TA==}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@oxc-node/core-openharmony-arm64@1.2.1':
+    resolution: {integrity: sha512-ejD7ZolCGVy5cXFXsQnpXpyyrpwwxliIIo1oncEXPDgIoA+mri+57QODBYSlbI9eVHUh1sa8cmmz1hg/IZg7PQ==}
+    cpu: [arm64]
+    os: [openharmony]
+
+  '@oxc-node/core-wasm32-wasi@1.2.1':
+    resolution: {integrity: sha512-zAjBE9CEn2bJlnJNxsH28PZxcsUb7sByhXocLGlkaffTnIBkuQcB52EhoOJTKi/NM15EXmkSx5NyfqKVf2JrSQ==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
+    cpu: [wasm32]
+
+  '@oxc-node/core-win32-arm64-msvc@1.2.1':
+    resolution: {integrity: sha512-jhLdQHzqpLRzbIwPjwztk2ozV9JsVpQ7LJspYBhGtTPahC3SNOKU+N/YK/KGhc4g0i0iMfLU6Rt3sVE0mVDhKA==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@oxc-node/core-win32-ia32-msvc@1.2.1':
+    resolution: {integrity: sha512-xKtfMrH4xhT6jwRurCdWUQVnsdwpTbPl/gHJ25NW4k6BdaSWEeTFTCqXrR40Kl95nm6v/LkYP3mpmcEuwi0xOA==}
+    cpu: [ia32]
+    os: [win32]
+
+  '@oxc-node/core-win32-x64-msvc@1.2.1':
+    resolution: {integrity: sha512-5z/u016yVLn1OrhEFQ6I+mJJD7IV/G6cBDECWHHl1+byMidBXvgMTVVTwKRzG+/qcl2KLvHRMi+7Qa01LgJAKA==}
+    cpu: [x64]
+    os: [win32]
+
+  '@oxc-node/core@1.2.1':
+    resolution: {integrity: sha512-+1p2nIgASDGUWwyqjcjUOio2A6HH791YPvk4sklEzJVzERHwK07kM5r6zMHfhaYqzj0DQJjbDCBmSP9ogQdgLw==}
 
   '@oxc-project/types@0.139.0':
     resolution: {integrity: sha512-r9gHphtCs+1M7J0pw6Sn/hh/Wpa/iQrOOkrNAlVLF/gHq+/CJmHIWKKUUhdWjcD6CIa8idarspCsASiXCXvFUw==}
@@ -790,6 +914,9 @@ packages:
   '@tybys/wasm-util@0.10.3':
     resolution: {integrity: sha512-F3fo1MYrRJYL3zER0OUOmkutjr1Vp23m7OsSgp7nq4SP6OqX6C/56XFIPAl5bt3zaBRjmW7SGz3u/6LwFpYcOg==}
 
+  '@tybys/wasm-util@0.11.3':
+    resolution: {integrity: sha512-XH2aTATkLWMdOSvCl33Ntplqo75WQThGtsY1Qo7Fw7tMVh4HimC06fVYlZnErRZbBUNvmK5caxo3CZJxyHTsiQ==}
+
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
 
@@ -798,6 +925,9 @@ packages:
 
   '@types/estree@1.0.9':
     resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
+
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
   '@types/normalize-package-data@2.4.4':
     resolution: {integrity: sha512-37i+OaWTh9qeK4LSHPsyRC7NahnGotNuZvjLSgcPzblpHB3rrCJxAOgI5gCdKm7coonsaX1Of0ILiTcnZjbfxA==}
@@ -2095,6 +2225,10 @@ packages:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
 
+  pirates@4.0.7:
+    resolution: {integrity: sha512-TfySrs/5nm8fQJDcBDuUng3VOUKsd7S+zqvbOTiGXHfxX4wK31ard+hoNuvkicM/2YFzlpDgABOevKSsB4G/FA==}
+    engines: {node: '>= 6'}
+
   pkg-dir@4.2.0:
     resolution: {integrity: sha512-HRDzbaKjC+AOWVXxAU/x54COGeIv9eb+6CkDSQoNTt4XyWoIJvuPsXizxu/Fr23EiekbtZwmh1IcIG/l/a10GQ==}
     engines: {node: '>=8'}
@@ -2556,6 +2690,9 @@ packages:
   unconfig-core@7.5.0:
     resolution: {integrity: sha512-Su3FauozOGP44ZmKdHy2oE6LPjk51M/TRRjHv2HNCWiDvfvCoxC2lno6jevMA91MYAdCdwP05QnWdWpSbncX/w==}
 
+  undici-types@8.9.0:
+    resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
+
   unicorn-magic@0.3.0:
     resolution: {integrity: sha512-+QBBXBCvifc56fsbuxZQ6Sic3wqqc3WWaqxs58gvJrcOuN83HGTCwz3oS5phzU9LthRNE9VrJCFCLUgHeeFnfA==}
     engines: {node: '>=18'}
@@ -2567,6 +2704,11 @@ packages:
   unique-string@3.0.0:
     resolution: {integrity: sha512-VGXBUVwxKMBUznyffQweQABPRRW1vHZAbadFZud4pLFAqRGvv/96vafgjWFqzourzr8YonlQiPgH0YCJfawoGQ==}
     engines: {node: '>=12'}
+
+  unkernel@0.3.0-261211-8c60aa6:
+    resolution: {integrity: sha512-jT9F0JIsmmdXmi2217tgIWDaE5HtquEUkrlj8mhFLBdKhTqlXebkZUqVgoavG6YUThvKMOQB9dnZreEOrpn+8g==}
+    engines: {node: '>=24.20'}
+    hasBin: true
 
   update-notifier@7.3.1:
     resolution: {integrity: sha512-+dwUY4L35XFYEzE+OAL3sarJdUioVovq+8f7lcIJ7wnmnYQV5UD1Y/lcwaMSyaQ6Bj3JMj1XSTjZbNLHn/19yA==}
@@ -2815,7 +2957,18 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
+  '@emnapi/core@2.0.0-rc.1':
+    dependencies:
+      '@emnapi/wasi-threads': 2.3.0
+      tslib: 2.8.1
+    optional: true
+
   '@emnapi/runtime@1.11.1':
+    dependencies:
+      tslib: 2.8.1
+    optional: true
+
+  '@emnapi/runtime@2.0.0-rc.1':
     dependencies:
       tslib: 2.8.1
     optional: true
@@ -2825,96 +2978,129 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
+  '@emnapi/wasi-threads@2.3.0':
+    dependencies:
+      tslib: 2.8.1
+    optional: true
+
   '@inquirer/ansi@2.0.7': {}
 
-  '@inquirer/checkbox@5.2.1':
+  '@inquirer/checkbox@5.2.1(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 2.0.7
-      '@inquirer/core': 11.2.1
+      '@inquirer/core': 11.2.1(@types/node@26.6.12)
       '@inquirer/figures': 2.0.7
-      '@inquirer/type': 4.0.7
+      '@inquirer/type': 4.0.7(@types/node@26.6.12)
+    optionalDependencies:
+      '@types/node': 26.6.12
 
-  '@inquirer/confirm@6.1.1':
+  '@inquirer/confirm@6.1.1(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 11.2.1
-      '@inquirer/type': 4.0.7
+      '@inquirer/core': 11.2.1(@types/node@26.6.12)
+      '@inquirer/type': 4.0.7(@types/node@26.6.12)
+    optionalDependencies:
+      '@types/node': 26.6.12
 
-  '@inquirer/core@11.2.1':
+  '@inquirer/core@11.2.1(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 2.0.7
       '@inquirer/figures': 2.0.7
-      '@inquirer/type': 4.0.7
+      '@inquirer/type': 4.0.7(@types/node@26.6.12)
       cli-width: 4.1.0
       fast-wrap-ansi: 0.2.2
       mute-stream: 3.0.0
       signal-exit: 4.1.0
+    optionalDependencies:
+      '@types/node': 26.6.12
 
-  '@inquirer/editor@5.2.2':
+  '@inquirer/editor@5.2.2(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 11.2.1
-      '@inquirer/external-editor': 3.0.3
-      '@inquirer/type': 4.0.7
+      '@inquirer/core': 11.2.1(@types/node@26.6.12)
+      '@inquirer/external-editor': 3.0.3(@types/node@26.6.12)
+      '@inquirer/type': 4.0.7(@types/node@26.6.12)
+    optionalDependencies:
+      '@types/node': 26.6.12
 
-  '@inquirer/expand@5.1.1':
+  '@inquirer/expand@5.1.1(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 11.2.1
-      '@inquirer/type': 4.0.7
+      '@inquirer/core': 11.2.1(@types/node@26.6.12)
+      '@inquirer/type': 4.0.7(@types/node@26.6.12)
+    optionalDependencies:
+      '@types/node': 26.6.12
 
-  '@inquirer/external-editor@3.0.3':
+  '@inquirer/external-editor@3.0.3(@types/node@26.6.12)':
     dependencies:
       chardet: 2.2.0
       iconv-lite: 0.7.3
+    optionalDependencies:
+      '@types/node': 26.6.12
 
   '@inquirer/figures@2.0.7': {}
 
-  '@inquirer/input@5.1.2':
+  '@inquirer/input@5.1.2(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 11.2.1
-      '@inquirer/type': 4.0.7
+      '@inquirer/core': 11.2.1(@types/node@26.6.12)
+      '@inquirer/type': 4.0.7(@types/node@26.6.12)
+    optionalDependencies:
+      '@types/node': 26.6.12
 
-  '@inquirer/number@4.1.1':
+  '@inquirer/number@4.1.1(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 11.2.1
-      '@inquirer/type': 4.0.7
+      '@inquirer/core': 11.2.1(@types/node@26.6.12)
+      '@inquirer/type': 4.0.7(@types/node@26.6.12)
+    optionalDependencies:
+      '@types/node': 26.6.12
 
-  '@inquirer/password@5.1.1':
-    dependencies:
-      '@inquirer/ansi': 2.0.7
-      '@inquirer/core': 11.2.1
-      '@inquirer/type': 4.0.7
-
-  '@inquirer/prompts@8.5.2':
-    dependencies:
-      '@inquirer/checkbox': 5.2.1
-      '@inquirer/confirm': 6.1.1
-      '@inquirer/editor': 5.2.2
-      '@inquirer/expand': 5.1.1
-      '@inquirer/input': 5.1.2
-      '@inquirer/number': 4.1.1
-      '@inquirer/password': 5.1.1
-      '@inquirer/rawlist': 5.3.1
-      '@inquirer/search': 4.2.1
-      '@inquirer/select': 5.2.1
-
-  '@inquirer/rawlist@5.3.1':
-    dependencies:
-      '@inquirer/core': 11.2.1
-      '@inquirer/type': 4.0.7
-
-  '@inquirer/search@4.2.1':
-    dependencies:
-      '@inquirer/core': 11.2.1
-      '@inquirer/figures': 2.0.7
-      '@inquirer/type': 4.0.7
-
-  '@inquirer/select@5.2.1':
+  '@inquirer/password@5.1.1(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 2.0.7
-      '@inquirer/core': 11.2.1
-      '@inquirer/figures': 2.0.7
-      '@inquirer/type': 4.0.7
+      '@inquirer/core': 11.2.1(@types/node@26.6.12)
+      '@inquirer/type': 4.0.7(@types/node@26.6.12)
+    optionalDependencies:
+      '@types/node': 26.6.12
 
-  '@inquirer/type@4.0.7': {}
+  '@inquirer/prompts@8.5.2(@types/node@26.6.12)':
+    dependencies:
+      '@inquirer/checkbox': 5.2.1(@types/node@26.6.12)
+      '@inquirer/confirm': 6.1.1(@types/node@26.6.12)
+      '@inquirer/editor': 5.2.2(@types/node@26.6.12)
+      '@inquirer/expand': 5.1.1(@types/node@26.6.12)
+      '@inquirer/input': 5.1.2(@types/node@26.6.12)
+      '@inquirer/number': 4.1.1(@types/node@26.6.12)
+      '@inquirer/password': 5.1.1(@types/node@26.6.12)
+      '@inquirer/rawlist': 5.3.1(@types/node@26.6.12)
+      '@inquirer/search': 4.2.1(@types/node@26.6.12)
+      '@inquirer/select': 5.2.1(@types/node@26.6.12)
+    optionalDependencies:
+      '@types/node': 26.6.12
+
+  '@inquirer/rawlist@5.3.1(@types/node@26.6.12)':
+    dependencies:
+      '@inquirer/core': 11.2.1(@types/node@26.6.12)
+      '@inquirer/type': 4.0.7(@types/node@26.6.12)
+    optionalDependencies:
+      '@types/node': 26.6.12
+
+  '@inquirer/search@4.2.1(@types/node@26.6.12)':
+    dependencies:
+      '@inquirer/core': 11.2.1(@types/node@26.6.12)
+      '@inquirer/figures': 2.0.7
+      '@inquirer/type': 4.0.7(@types/node@26.6.12)
+    optionalDependencies:
+      '@types/node': 26.6.12
+
+  '@inquirer/select@5.2.1(@types/node@26.6.12)':
+    dependencies:
+      '@inquirer/ansi': 2.0.7
+      '@inquirer/core': 11.2.1(@types/node@26.6.12)
+      '@inquirer/figures': 2.0.7
+      '@inquirer/type': 4.0.7(@types/node@26.6.12)
+    optionalDependencies:
+      '@types/node': 26.6.12
+
+  '@inquirer/type@4.0.7(@types/node@26.6.12)':
+    optionalDependencies:
+      '@types/node': 26.6.12
 
   '@jridgewell/resolve-uri@3.1.3': {}
 
@@ -2934,6 +3120,13 @@ snapshots:
       '@tybys/wasm-util': 0.10.3
     optional: true
 
+  '@napi-rs/wasm-runtime@1.3.1(@emnapi/core@2.0.0-rc.1)(@emnapi/runtime@2.0.0-rc.1)':
+    dependencies:
+      '@emnapi/core': 2.0.0-rc.1
+      '@emnapi/runtime': 2.0.0-rc.1
+      '@tybys/wasm-util': 0.11.3
+    optional: true
+
   '@nodelib/fs.scandir@2.1.5':
     dependencies:
       '@nodelib/fs.stat': 2.0.5
@@ -2945,6 +3138,87 @@ snapshots:
     dependencies:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.1
+
+  '@oxc-node/cli@1.2.1':
+    dependencies:
+      '@oxc-node/core': 1.2.1
+
+  '@oxc-node/core-android-arm-eabi@1.2.1':
+    optional: true
+
+  '@oxc-node/core-android-arm64@1.2.1':
+    optional: true
+
+  '@oxc-node/core-darwin-arm64@1.2.1':
+    optional: true
+
+  '@oxc-node/core-darwin-x64@1.2.1':
+    optional: true
+
+  '@oxc-node/core-freebsd-x64@1.2.1':
+    optional: true
+
+  '@oxc-node/core-linux-arm-gnueabihf@1.2.1':
+    optional: true
+
+  '@oxc-node/core-linux-arm64-gnu@1.2.1':
+    optional: true
+
+  '@oxc-node/core-linux-arm64-musl@1.2.1':
+    optional: true
+
+  '@oxc-node/core-linux-ppc64-gnu@1.2.1':
+    optional: true
+
+  '@oxc-node/core-linux-s390x-gnu@1.2.1':
+    optional: true
+
+  '@oxc-node/core-linux-x64-gnu@1.2.1':
+    optional: true
+
+  '@oxc-node/core-linux-x64-musl@1.2.1':
+    optional: true
+
+  '@oxc-node/core-openharmony-arm64@1.2.1':
+    optional: true
+
+  '@oxc-node/core-wasm32-wasi@1.2.1':
+    dependencies:
+      '@emnapi/core': 2.0.0-rc.1
+      '@emnapi/runtime': 2.0.0-rc.1
+      '@napi-rs/wasm-runtime': 1.3.1(@emnapi/core@2.0.0-rc.1)(@emnapi/runtime@2.0.0-rc.1)
+    optional: true
+
+  '@oxc-node/core-win32-arm64-msvc@1.2.1':
+    optional: true
+
+  '@oxc-node/core-win32-ia32-msvc@1.2.1':
+    optional: true
+
+  '@oxc-node/core-win32-x64-msvc@1.2.1':
+    optional: true
+
+  '@oxc-node/core@1.2.1':
+    dependencies:
+      pirates: 4.0.7
+    optionalDependencies:
+      '@oxc-node/core-android-arm-eabi': 1.2.1
+      '@oxc-node/core-android-arm64': 1.2.1
+      '@oxc-node/core-darwin-arm64': 1.2.1
+      '@oxc-node/core-darwin-x64': 1.2.1
+      '@oxc-node/core-freebsd-x64': 1.2.1
+      '@oxc-node/core-linux-arm-gnueabihf': 1.2.1
+      '@oxc-node/core-linux-arm64-gnu': 1.2.1
+      '@oxc-node/core-linux-arm64-musl': 1.2.1
+      '@oxc-node/core-linux-ppc64-gnu': 1.2.1
+      '@oxc-node/core-linux-s390x-gnu': 1.2.1
+      '@oxc-node/core-linux-x64-gnu': 1.2.1
+      '@oxc-node/core-linux-x64-musl': 1.2.1
+      '@oxc-node/core-openharmony-arm64': 1.2.1
+      '@oxc-node/core-wasm32-wasi': 1.2.1
+      '@oxc-node/core-win32-arm64-msvc': 1.2.1
+      '@oxc-node/core-win32-ia32-msvc': 1.2.1
+      '@oxc-node/core-win32-x64-msvc': 1.2.1
 
   '@oxc-project/types@0.139.0': {}
 
@@ -3110,6 +3384,9 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
+  '@tybys/wasm-util@0.11.3':
+    optional: true
+
   '@types/chai@5.2.3':
     dependencies:
       '@types/deep-eql': 4.0.2
@@ -3118,6 +3395,10 @@ snapshots:
   '@types/deep-eql@4.0.2': {}
 
   '@types/estree@1.0.9': {}
+
+  '@types/node@26.6.12':
+    dependencies:
+      undici-types: 8.9.0
 
   '@types/normalize-package-data@2.4.4': {}
 
@@ -3184,14 +3465,14 @@ snapshots:
   '@typescript/typescript-win32-x64@7.1.2':
     optional: true
 
-  '@vitest/mocker@5.1.2(vite@8.1.4(yaml@2.9.1))':
+  '@vitest/mocker@5.1.2(vite@8.1.4(@types/node@26.6.12)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.5.3
     optionalDependencies:
-      vite: 8.1.4(yaml@2.9.1)
+      vite: 8.1.4(@types/node@26.6.12)(yaml@2.9.1)
 
   '@vitest/spy@5.1.2': {}
 
@@ -3726,14 +4007,16 @@ snapshots:
       inquirer: 6.5.2
       rxjs: 6.6.7
 
-  inquirer@14.0.2:
+  inquirer@14.0.2(@types/node@26.6.12):
     dependencies:
       '@inquirer/ansi': 2.0.7
-      '@inquirer/core': 11.2.1
-      '@inquirer/prompts': 8.5.2
-      '@inquirer/type': 4.0.7
+      '@inquirer/core': 11.2.1(@types/node@26.6.12)
+      '@inquirer/prompts': 8.5.2(@types/node@26.6.12)
+      '@inquirer/type': 4.0.7(@types/node@26.6.12)
       mute-stream: 3.0.0
       run-async: 4.0.6
+    optionalDependencies:
+      '@types/node': 26.6.12
 
   inquirer@6.5.2:
     dependencies:
@@ -4101,7 +4384,7 @@ snapshots:
       semver: 7.8.5
       validate-npm-package-license: 3.0.4
 
-  np@12.1.1(typescript@7.1.2):
+  np@12.1.1(@types/node@26.6.12)(typescript@7.1.2):
     dependencies:
       chalk: 5.6.2
       chalk-template: 1.1.2
@@ -4115,7 +4398,7 @@ snapshots:
       hosted-git-info: 9.0.3
       ignore-walk: 8.0.0
       import-local: 3.2.0
-      inquirer: 14.0.2
+      inquirer: 14.0.2(@types/node@26.6.12)
       is-installed-globally: 1.0.0
       is-interactive: 2.0.0
       is-scoped: 3.0.0
@@ -4272,6 +4555,8 @@ snapshots:
   picomatch@2.3.2: {}
 
   picomatch@4.0.7: {}
+
+  pirates@4.0.7: {}
 
   pkg-dir@4.2.0:
     dependencies:
@@ -4731,6 +5016,8 @@ snapshots:
       '@quansync/fs': 1.0.0
       quansync: 1.0.0
 
+  undici-types@8.9.0: {}
+
   unicorn-magic@0.3.0: {}
 
   unicorn-magic@0.4.0: {}
@@ -4738,6 +5025,8 @@ snapshots:
   unique-string@3.0.0:
     dependencies:
       crypto-random-string: 4.0.0
+
+  unkernel@0.3.0-261211-8c60aa6: {}
 
   update-notifier@7.3.1:
     dependencies:
@@ -4761,7 +5050,7 @@ snapshots:
 
   verkit@0.5.0: {}
 
-  vite@8.1.4(yaml@2.9.1):
+  vite@8.1.4(@types/node@26.6.12)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -4769,13 +5058,14 @@ snapshots:
       rolldown: 1.1.5
       tinyglobby: 0.2.17
     optionalDependencies:
+      '@types/node': 26.6.12
       fsevents: 2.3.3
       yaml: 2.9.1
 
-  vitest@5.1.2(vite@8.1.4(yaml@2.9.1)):
+  vitest@5.1.2(@types/node@26.6.12)(vite@8.1.4(@types/node@26.6.12)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@8.1.4(yaml@2.9.1))
+      '@vitest/mocker': 5.1.2(vite@8.1.4(@types/node@26.6.12)(yaml@2.9.1))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -4786,8 +5076,10 @@ snapshots:
       tinybench: 6.2.6
       tinyexec: 1.6.0
       tinyglobby: 0.2.17
-      vite: 8.1.4(yaml@2.9.1)
+      vite: 8.1.4(@types/node@26.6.12)(yaml@2.9.1)
       why-is-node-running: 3.2.1
+    optionalDependencies:
+      '@types/node': 26.6.12
     transitivePeerDependencies:
       - msw
 

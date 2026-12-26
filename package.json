@@ -1,5 +1,5 @@
 {
-  "name": "@luanroger/ts-package-template",
+  "name": "@luanroger/unrunner",
   "version": "1.2.0",
   "private": false,
   "description": "A TypeScript package template",
@@ -12,10 +12,10 @@
     "biome",
     "tsdown"
   ],
-  "homepage": "https://github.com/LuanRoger/ts-package-template",
+  "homepage": "https://github.com/LuanRoger/unrunner",
   "repository": {
     "type": "git",
-    "url": "https://github.com/LuanRoger/ts-package-template.git"
+    "url": "https://github.com/LuanRoger/unrunner.git"
   },
   "license": "MIT",
   "author": "Luan Roger <luanroger.dev@gmail.com> (https://github.com/LuanRoger)",
@@ -34,21 +34,26 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "pnpm run typecheck && pnpm run bundle",
-    "bundle": "tsdown",
+    "build": "tsc && tsdown",
     "changelog": "git-cliff --config ./cliff.toml --output CHANGELOG.md",
     "check": "ultracite check",
     "dev": "tsdown --watch ./src",
     "fix": "ultracite fix",
     "publish": "np --package-manager npm",
     "publish:all": "pnpm run build && pnpm run publish",
+    "start:main": "oxnode ./src/index.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsrs --noEmit",
     "postversion": "pnpm run changelog"
   },
+  "dependencies": {
+    "unkernel": "0.3.0-261211-8c60aa6"
+  },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
+    "@oxc-node/cli": "^1.2.1",
+    "@types/node": "^26.6.12",
     "git-cliff": "^2.14.2",
     "lefthook": "^2.3.3",
     "np": "^12.1.1",

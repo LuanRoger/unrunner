@@ -4,6 +4,7 @@
     "useDefineForClassFields": true,
     "module": "esnext",
     "lib": ["ESNext"],
+    "types": ["node"],
     "skipLibCheck": true,
     "esModuleInterop": true,
 

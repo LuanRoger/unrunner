@@ -12,6 +12,18 @@
     "ignoreUnknown": true,
     "includes": ["src/**/*.ts"]
   },
+  "linter": {
+    "rules": {
+      "style": {
+        "useConsistentTypeDefinitions": {
+          "level": "error",
+          "options": {
+            "style": "type"
+          }
+        }
+      }
+    }
+  },
   "assist": {
     "enabled": true,
     "actions": {
