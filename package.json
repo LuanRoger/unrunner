@@ -1,0 +1,62 @@
+{
+  "name": "@luanroger/ts-package-template",
+  "version": "1.2.0",
+  "private": false,
+  "description": "A TypeScript package template",
+  "keywords": [
+    "typescript",
+    "template",
+    "package",
+    "rolldown",
+    "vitest",
+    "biome",
+    "tsdown"
+  ],
+  "homepage": "https://github.com/LuanRoger/ts-package-template",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LuanRoger/ts-package-template.git"
+  },
+  "license": "MIT",
+  "author": "Luan Roger <luanroger.dev@gmail.com> (https://github.com/LuanRoger)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "pnpm run typecheck && pnpm run bundle",
+    "bundle": "tsdown",
+    "changelog": "git-cliff --config ./cliff.toml --output CHANGELOG.md",
+    "check": "ultracite check",
+    "dev": "tsdown --watch ./src",
+    "fix": "ultracite fix",
+    "publish": "np --package-manager npm",
+    "publish:all": "pnpm run build && pnpm run publish",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsrs --noEmit",
+    "postversion": "pnpm run changelog"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "git-cliff": "^2.14.2",
+    "lefthook": "^2.3.3",
+    "np": "^12.1.1",
+    "tsdown": "^0.23.12",
+    "tsrs": "^7.1.0",
+    "typescript": "^7.1.2",
+    "ultracite": "8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@12.30.1"
+}
