@@ -60,7 +60,7 @@
     "tsdown": "^0.23.12",
     "tsrs": "^7.1.0",
     "typescript": "^7.1.2",
-    "ultracite": "8.4.2",
+    "ultracite": "8.4.3",
     "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@12.30.1"
